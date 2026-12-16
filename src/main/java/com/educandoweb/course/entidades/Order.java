@@ -2,7 +2,9 @@ package com.educandoweb.course.entidades;
 
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 import com.educandoweb.course.entidades.enums.OrderStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -13,6 +15,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -36,6 +39,10 @@ public class Order implements Serializable {
 	@ManyToOne
 	@JoinColumn(name = "client_id")//NOME DA CHAVE ESTRANGEIRA DO BANCO DE DADOS
 	private User client;
+	
+	
+	@OneToMany(mappedBy = "id.order")//id.order POIS NO ID QUE CONTEM O PEDIDO E PRODUTO, POR ISSO TEM QUE ESPECIFICAR
+	private Set<OrderItem> items = new HashSet<>();//PARA TER ACESSO AOS ITENS DO PEDIDO
 	
 	public Order() {
 		
@@ -80,6 +87,9 @@ public class Order implements Serializable {
 
 	public void setClient(User client) {
 		this.client = client;
+	}
+	public Set<OrderItem> getItems() {
+		return items;
 	}
 
 	@Override
