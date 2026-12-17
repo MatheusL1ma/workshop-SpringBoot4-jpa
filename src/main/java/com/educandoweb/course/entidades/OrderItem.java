@@ -64,6 +64,9 @@ public class OrderItem implements Serializable {
 	public void setPrice(Double price) {
 		this.price = price;
 	}
+	public Double getSubTotal() {//	PARA APARECER NO JSON TEM QUE TER O get
+		return price * quantity;
+	}
 
 	@Override
 	public int hashCode() {
